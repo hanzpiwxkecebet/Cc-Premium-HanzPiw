@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>CapCut Premium Free by HanzPiw</title>
+<meta name="description" content="Pendaftaran dan pengecekan akun CapCut lewat integrasi berizin.">
+<meta name="theme-color" content="#050507">
+<link rel="icon" href="/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+<nav class="nav glass">
+  <a class="brand" href="#home"><img src="/logo.svg" alt="" width="30" height="30"><span id="siteName">CapCut Premium Free</span></a>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+  <div class="links" id="links">
+    <a href="#home">Home</a><a href="#generator">Generator</a><a href="#docs">Documentation</a><a class="pill" href="/admin">Login Admin</a>
+  </div>
+</nav>
+<main id="home">
+  <header class="hero">
+    <img src="/logo.svg" alt="Logo CapCut" width="92" height="92">
+    <h1>CapCut Premium Free</h1>
+    <p class="sub">Nikmati pengalaman editing dengan fitur premium melalui layanan yang tersedia.</p>
+    <div class="row"><a class="btn primary" href="#generator">Get Started</a><a class="btn" href="#docs">Documentation</a></div>
+  </header>
+
+  <section id="generator">
+    <div class="card glass">
+      <h2>Generator</h2>
+      <p class="sub" style="margin:0 0 6px;text-align:left">Daftarkan akun CapCut dan cek status Premium. Semua proses berjalan lewat backend; hasil tidak dipalsukan.</p>
+      <div id="unavail" class="banner" hidden>Integrasi CapCut resmi belum dikonfigurasi di server ini. Fitur akan berstatus belum tersedia sampai admin menghubungkan provider.</div>
+      <div class="grid2">
+        <div>
+          <label for="apikey">API Key</label>
+          <input id="apikey" type="password" autocomplete="off" placeholder="HP-CAPCUT-XXXX-XXXX-XXXX" spellcheck="false">
+          <label for="email">Email</label>
+          <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="nama@email.com">
+          <div class="row" style="justify-content:flex-start;margin-top:16px"><button class="btn primary" id="create">Create Account</button></div>
+        </div>
+        <div>
+          <label for="code">Verification Code</label>
+          <input id="code" inputmode="text" autocomplete="one-time-code" maxlength="8" placeholder="Kode dari email">
+          <div class="row" style="justify-content:flex-start;margin-top:16px">
+            <button class="btn primary" id="verify">Verify</button>
+            <button class="btn" id="check">Cek Status</button>
+            <button class="btn" id="premium">Cek Premium</button>
+          </div>
+        </div>
+      </div>
+      <div class="status" id="status" aria-live="polite">Siap.</div>
+      <ul class="hist" id="hist"></ul>
+    </div>
+  </section>
+
+  <section id="docs">
+    <div class="card glass doc">
+      <h2>Documentation</h2>
+      <p>Semua endpoint memakai header <code>x-api-key</code> dan mengembalikan JSON <code>{ ok, data | error, requestId }</code>.</p>
+      <h3>Daftar & kirim kode</h3>
+<pre>curl -X POST $URL/api/capcut/register \
+  -H "x-api-key: HP-CAPCUT-XXXX-XXXX-XXXX" \
+  -H "content-type: application/json" \
+  -d '{"email":"nama@email.com"}'</pre>
+      <h3>Verifikasi</h3>
+<pre>POST /api/capcut/verify   {"email","code"}</pre>
+      <h3>Status & Premium</h3>
+<pre>GET /api/capcut/status?email=nama@email.com
+GET /api/capcut/premium?email=nama@email.com</pre>
+      <p>Kode error: <code>INVALID_API_KEY</code>, <code>RATE_LIMITED</code> (429), <code>PROVIDER_UNAVAILABLE</code> (501), <code>MAINTENANCE</code> (503). Detail lengkap ada di README.</p>
+    </div>
+  </section>
+</main>
+<footer>Created by HanzPiw Official<small>Bukan layanan resmi CapCut. CapCut adalah merek dagang pemiliknya.</small></footer>
+<script type="module" src="/script.js"></script>
+</body>
+</html>

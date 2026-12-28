@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Admin · CapCut Premium Free by HanzPiw</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/logo.svg">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css"><link rel="stylesheet" href="/admin.css">
+</head>
+<body>
+<div class="bg" aria-hidden="true"><i></i><i></i><i></i></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+
+<section id="login" class="center">
+  <form class="card glass" id="loginForm" style="width:min(400px,calc(100% - 28px))">
+    <img src="/logo.svg" alt="" width="56" height="56" style="border-radius:16px">
+    <h2 style="margin-top:14px">Login Admin</h2>
+    <label for="em">Email</label><input id="em" type="email" autocomplete="username" required>
+    <label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password" required>
+    <button class="btn primary" style="width:100%;margin-top:18px" id="loginBtn">Masuk</button>
+  </form>
+</section>
+
+<div id="app" hidden>
+  <aside class="side glass">
+    <a class="brand" href="/"><img src="/logo.svg" alt="" width="30" height="30"><span>Admin</span></a>
+    <nav id="tabs">
+      <button data-t="overview" class="on">Overview</button><button data-t="keys">API Keys</button>
+      <button data-t="users">Users</button><button data-t="monitor">Monitoring</button><button data-t="settings">Settings</button>
+    </nav>
+    <button class="btn sm" id="logout">Keluar</button>
+  </aside>
+  <main class="adm" id="view"></main>
+</div>
+<script type="module" src="/admin.js"></script>
+</body>
+</html>
